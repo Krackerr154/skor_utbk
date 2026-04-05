@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skor UTBK 2025 — Dashboard Analisis Penerimaan PTN</title>
+  <meta name="description"
+    content="Dashboard analisis mendalam skor UTBK 2025 untuk 9 universitas top Indonesia: ITB, UI, UGM, ITS, UNPAD, UNDIP, UB, UNAIR, IPB. Visualisasi distribusi skor, tingkat penerimaan, dan perbandingan program studi." />
+  <meta name="keywords"
+    content="UTBK 2025, skor UTBK, analisis UTBK, penerimaan PTN, SNBT 2025, ITB, UI, UGM, ITS, UNPAD, UNDIP, UB, UNAIR, IPB" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+  <script type="module" crossorigin src="/assets/main--iNIbc45.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/data-BYH5LygK.js">
+  <link rel="stylesheet" crossorigin href="/assets/data-BY654aJA.css">
+</head>
+
+<body>
+  <!-- Nav -->
+  <nav class="site-nav">
+    <div class="container site-nav__inner">
+      <a href="/" class="site-nav__brand">📊 Skor UTBK 2025</a>
+      <div class="site-nav__links">
+        <a href="/" class="site-nav__link site-nav__link--active">Dashboard</a>
+        <a href="/bandingkan.html" class="site-nav__link">🔄 Bandingkan Program</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="app">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="container">
+        <span class="hero__badge animate-in">Live Data • 2025</span>
+        <h1 class="hero__title animate-in delay-1">
+          Skor <span class="gradient-text">UTBK 2025</span>
+        </h1>
+        <p class="hero__subtitle animate-in delay-2">
+          Analisis mendalam skor penerimaan dari 9 universitas negeri top Indonesia. Data dikumpulkan dari sumber
+          publik.
+        </p>
+      </div>
+    </header>
+
+    <!-- University Selector Cards -->
+    <section class="container section animate-in delay-3">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title">Pilih Universitas</h2>
+          <p class="section__desc">Klik untuk fokus pada satu universitas, atau pilih "Semua" untuk tampilan global</p>
+        </div>
+      </div>
+      <div class="uni-selector" id="uni-selector"></div>
+    </section>
+
+    <!-- University Profile Panel (hidden by default) -->
+    <section class="container section" id="uni-profile-section" style="display: none;">
+      <div class="uni-profile" id="uni-profile"></div>
+    </section>
+
+    <!-- Filters -->
+    <section class="container section">
+      <div class="filters" id="filters">
+        <div class="filter-group" style="position: relative;">
+          <span class="filter-group__label">Cari Program Studi</span>
+          <input type="text" class="filter-input" id="filter-search" placeholder="Ketik nama jurusan..."
+            autocomplete="off" />
+          <div class="search-dropdown" id="search-dropdown"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group__label">Skor Minimum: <span id="min-score-val">500</span></span>
+          <input type="range" id="filter-min-score" min="500" max="850" value="500" step="10" />
+        </div>
+        <div class="filter-group">
+          <span class="filter-group__label">Skor Maksimum: <span id="max-score-val">850</span></span>
+          <input type="range" id="filter-max-score" min="500" max="850" value="850" step="10" />
+        </div>
+        <div class="filter-group">
+          <span class="filter-group__label">Hasil</span>
+          <select class="filter-select" id="filter-outcome">
+            <option value="all">Semua</option>
+            <option value="Diterima">Diterima</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="container">
+      <div id="kpi-grid" class="kpi-grid animate-in delay-4"></div>
+    </section>
+
+
+    <!-- Charts -->
+    <section class="container section">
+      <div class="chart-grid">
+        <!-- University comparison -->
+        <div class="chart-card" id="chart-uni-card">
+          <h3 class="chart-card__title">Rata-rata Skor per Universitas</h3>
+          <p class="chart-card__subtitle">Perbandingan rata-rata skor UTBK di 9 universitas</p>
+          <div class="chart-wrapper"><canvas id="chart-uni"></canvas></div>
+        </div>
+        <!-- Score distribution -->
+        <div class="chart-card">
+          <h3 class="chart-card__title">Distribusi Skor</h3>
+          <p class="chart-card__subtitle">Histogram frekuensi skor dengan penanda persentil</p>
+          <div class="chart-wrapper"><canvas id="chart-dist"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="chart-grid">
+        <!-- Acceptance rate -->
+        <div class="chart-card">
+          <h3 class="chart-card__title">Tingkat Penerimaan</h3>
+          <p class="chart-card__subtitle">Rasio diterima vs ditolak per universitas</p>
+          <div class="chart-wrapper"><canvas id="chart-acceptance"></canvas></div>
+        </div>
+        <!-- Score spread box -->
+        <div class="chart-card">
+          <h3 class="chart-card__title">Sebaran Skor per Universitas</h3>
+          <p class="chart-card__subtitle">Min, Q1, Median, Q3, Max skor yang diterima</p>
+          <div class="chart-wrapper"><canvas id="chart-spread"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top competitive programs -->
+    <section class="container section">
+      <div class="chart-grid chart-grid--full">
+        <div class="chart-card">
+          <h3 class="chart-card__title">Top 20 Program Studi Paling Kompetitif</h3>
+          <p class="chart-card__subtitle">Berdasarkan skor minimum yang diterima</p>
+          <div class="chart-wrapper" style="max-height: 600px;"><canvas id="chart-top-programs"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scatter: Score vs Ranking -->
+    <section class="container section">
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3 class="chart-card__title">Skor vs Urutan Data</h3>
+          <p class="chart-card__subtitle">Korelasi antara skor dan nomor urut dalam dataset</p>
+          <div class="chart-wrapper"><canvas id="chart-scatter"></canvas></div>
+        </div>
+        <!-- Category radar -->
+        <div class="chart-card">
+          <h3 class="chart-card__title">Profil Skor per Kategori</h3>
+          <p class="chart-card__subtitle">Perbandingan rata-rata skor: Teknik, Kedokteran, Sosial, Sains, Bisnis</p>
+          <div class="chart-wrapper"><canvas id="chart-radar"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Table -->
+    <section class="container section">
+      <div class="section__header">
+        <div>
+          <h2 class="section__title">Data Lengkap</h2>
+          <p class="section__desc" id="table-count-info">Menampilkan 1.402 data</p>
+        </div>
+      </div>
+      <div class="chart-card" style="padding: 0; overflow: hidden;">
+        <div class="table-container" style="max-height: 600px; overflow-y: auto;">
+          <table class="data-table" id="data-table">
+            <thead>
+              <tr>
+                <th data-sort="kode">Universitas</th>
+                <th data-sort="jurusan">Program Studi</th>
+                <th data-sort="skor">Skor UTBK</th>
+                <th data-sort="hasil">Hasil</th>
+                <th>Sumber</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__text">
+          Skor UTBK 2025 Dashboard • Data dari sumber publik •
+          Dibuat oleh <a href="https://g-labs.id" target="_blank" rel="noopener">G-Labs</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+</body>
+
+</html>

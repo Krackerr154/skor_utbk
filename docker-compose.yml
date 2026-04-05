@@ -1,0 +1,7 @@
+services:
+  skor-utbk:
+    build: .
+    container_name: skor-utbk-dashboard
+    ports:
+      - "3010:80"
+    restart: unless-stopped

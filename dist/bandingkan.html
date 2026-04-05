@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bandingkan Program Studi — Skor UTBK 2025</title>
+    <meta name="description"
+        content="Bandingkan program studi dari berbagai universitas top Indonesia berdasarkan skor UTBK 2025. Lihat skor minimum, rata-rata, dan maksimum yang diterima." />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>" />
+  <script type="module" crossorigin src="/assets/bandingkan-Gv2jlPgi.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/data-BYH5LygK.js">
+  <link rel="stylesheet" crossorigin href="/assets/data-BY654aJA.css">
+</head>
+
+<body>
+    <!-- Nav -->
+    <nav class="site-nav">
+        <div class="container site-nav__inner">
+            <a href="/" class="site-nav__brand">📊 Skor UTBK 2025</a>
+            <div class="site-nav__links">
+                <a href="/" class="site-nav__link">Dashboard</a>
+                <a href="/bandingkan.html" class="site-nav__link site-nav__link--active">🔄 Bandingkan Program</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="app">
+        <!-- Hero -->
+        <header class="hero" style="padding-bottom: var(--space-xl);">
+            <div class="container">
+                <h1 class="hero__title animate-in">
+                    Bandingkan <span class="gradient-text">Program Studi</span>
+                </h1>
+                <p class="hero__subtitle animate-in delay-1">
+                    Pilih hingga 3 program studi dari universitas manapun untuk membandingkan skor penerimaan secara
+                    langsung.
+                </p>
+            </div>
+        </header>
+
+        <!-- Comparison Slots -->
+        <section class="container section">
+            <div class="compare-slots" id="compare-slots">
+                <div class="compare-slot compare-slot--empty" id="slot-0">
+                    <div class="compare-slot__placeholder">
+                        <span class="compare-slot__plus">+</span>
+                        <span>Tambah Program</span>
+                    </div>
+                </div>
+                <div class="compare-slot compare-slot--empty" id="slot-1">
+                    <div class="compare-slot__placeholder">
+                        <span class="compare-slot__plus">+</span>
+                        <span>Tambah Program</span>
+                    </div>
+                </div>
+                <div class="compare-slot compare-slot--empty" id="slot-2">
+                    <div class="compare-slot__placeholder">
+                        <span class="compare-slot__plus">+</span>
+                        <span>Tambah Program</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Panel (hidden, shows when slot clicked) -->
+        <section class="container section" id="search-panel" style="display: none;">
+            <div class="compare-search">
+                <div class="compare-search__header">
+                    <h3>Cari Program Studi</h3>
+                    <button class="compare-search__close" id="search-close">✕</button>
+                </div>
+                <input type="text" class="filter-input compare-search__input" id="compare-search-input"
+                    placeholder="Ketik nama jurusan, contoh: Teknik Informatika..." autocomplete="off" />
+                <div class="compare-search__filter">
+                    <span class="filter-group__label">Filter Universitas:</span>
+                    <select class="filter-select" id="compare-uni-filter">
+                        <option value="">Semua Universitas</option>
+                    </select>
+                </div>
+                <div class="compare-search__results" id="search-results"></div>
+            </div>
+        </section>
+
+        <!-- Score Range Visualization -->
+        <section class="container section" id="range-section" style="display: none;">
+            <div class="chart-card">
+                <h3 class="chart-card__title">Perbandingan Rentang Skor Diterima</h3>
+                <p class="chart-card__subtitle">Posisi skor minimum, rata-rata, dan maksimum untuk setiap program</p>
+                <div id="range-viz"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p class="footer__text">
+                    Skor UTBK 2025 Dashboard • Data dari sumber publik •
+                    Dibuat oleh <a href="https://g-labs.id" target="_blank" rel="noopener">G-Labs</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>
